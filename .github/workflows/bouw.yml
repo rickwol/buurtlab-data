@@ -46,7 +46,7 @@ jobs:
           mkdir -p pakketten logs
           if [ -d nieuw ]; then
             find nieuw -name '_log_*.json' -exec mv {} logs/ \;
-            find nieuw -name 'BU*.json' -exec mv {} pakketten/ \;
+            find nieuw -name 'BU*.json.gz' -exec mv {} pakketten/ \;
           fi
           python tools/maak_index.py pakketten
           git config user.name "buurtlab-bot"

@@ -6,7 +6,7 @@ Het script draait de echte import van Buurtlab in headless Chrome, zodat pakket 
 Gebruik:
   python3 tools/bouw_pakketten.py --gemeente GM0363 --app ../buurtlab --uit pakketten [--shard 0 --shards 8] [--max-minuten 330]
 """
-import argparse,asyncio,json,os,sys,threading,time,urllib.request,functools,http.server,socketserver,datetime
+import argparse,asyncio,json,os,sys,threading,time,urllib.request,functools,http.server,socketserver,datetime,gzip
 
 def buurten(gm):
     url=f"https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1/collections/buurten/items?f=json&limit=1000&gemeentecode={gm}"
@@ -48,8 +48,8 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=a.chrome,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         for code,naam in mijn:
-            f=os.path.join(a.uit,code+'.json')
-            if os.path.exists(f) or (a.bestaand and os.path.exists(os.path.join(a.bestaand,code+'.json'))): continue
+            f=os.path.join(a.uit,code+'.json.gz')  # gecomprimeerd opgeslagen: ~5x kleiner (GitHub Pages max. 1 GB)
+            if os.path.exists(f) or (a.bestaand and os.path.exists(os.path.join(a.bestaand,code+'.json.gz'))): continue
             if (time.time()-t0)/60>a.max_minuten: print('tijdbudget op; stop',flush=True);break
             ctx=await b.new_context();pg=await ctx.new_page();await pg.add_init_script(INIT)
             if a.three:
@@ -65,8 +65,9 @@ async def main():
                 d=json.loads(txt)
                 if d.get('leeg'): log['leeg'].append(code);print(f'{code} {naam}: geen gebouwen',flush=True)
                 else:
-                    open(f,'w').write(txt);log['ok'].append(code)
-                    g=d['geo'];print(f"{code} {naam}: {len(txt)/1e6:.2f} MB, {len(d['in']['vbos'])} vbo, {len(g['p'])} panden, {time.time()-t1:.0f} s{' ('+g['info']['msg']+')' if g['info'].get('msg') else ''}",flush=True)
+                    with gzip.open(f,'wt',compresslevel=9) as fh: fh.write(txt)
+                    log['ok'].append(code)
+                    g=d['geo'];print(f"{code} {naam}: {len(txt)/1e6:.2f} MB ({os.path.getsize(f)/1e6:.2f} MB gz), {len(d['in']['vbos'])} vbo, {len(g['p'])} panden, {time.time()-t1:.0f} s{' ('+g['info']['msg']+')' if g['info'].get('msg') else ''}",flush=True)
             except Exception as e:
                 log['fout'][code]=str(e)[:300];print(f'{code} {naam}: FOUT {str(e)[:200]}',flush=True)
             await ctx.close()
