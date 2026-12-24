@@ -1,0 +1,37 @@
+{
+ "ok": [
+  "BU00340204",
+  "BU00340403",
+  "BU00340604",
+  "BU00340802",
+  "BU00341102",
+  "BU00341704",
+  "BU00342003",
+  "BU00342203",
+  "BU00342401",
+  "BU00342501",
+  "BU00342606",
+  "BU00342705",
+  "BU00342805",
+  "BU00342903",
+  "BU00343007",
+  "BU00343402",
+  "BU00343802",
+  "BU00344102",
+  "BU00344304",
+  "BU00344505",
+  "BU00344801",
+  "BU00345001",
+  "BU00345202",
+  "BU00345601",
+  "BU00346101",
+  "BU00346304",
+  "BU00347603",
+  "BU00349615"
+ ],
+ "leeg": [],
+ "fout": {
+  "BU00341807": "Page.evaluate: Error: geen gebouwen gevonden in deze buurt.\n    at buildFromBag (http://127.0.0.1:8790/app.js:876:26)\n    at importBuurt (http://127.0.0.1:8790/app.js:769:10)\n    at async eval (eval at evaluate (:377:30), <anonymous>:3:10)\n    at async <anonymous>:388:23",
+  "BU00347401": "Page.evaluate: Error: geen gebouwen gevonden in deze buurt.\n    at buildFromBag (http://127.0.0.1:8790/app.js:876:26)\n    at importBuurt (http://127.0.0.1:8790/app.js:769:10)\n    at async eval (eval at evaluate (:377:30), <anonymous>:3:10)\n    at async <anonymous>:388:23"
+ }
+}
