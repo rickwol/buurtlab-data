@@ -19,6 +19,7 @@ Gemaakt met de scripts in `buurtlab/tools`; de opbouw staat in de README van `bu
 - `msr/`: MSR's per kaarttegel, alleen voor buurten zonder koppeling
 - `gebieden.json`: gemeenten die in de app te kiezen zijn
 - `zon/`: kansrijke daken (RVO), per buurt
+- `outlook/`: elektrisch vervoer per buurt, jaar en scenario, uit de ElaadNL Outlook Mobiliteit (bestand van 7 december 2026), ingekort. Gepubliceerd met toestemming van ElaadNL. Voor ander gebruik geldt de licentie van ElaadNL (CC BY-NC-ND 4.0)
 
 ## Bouwen
 
