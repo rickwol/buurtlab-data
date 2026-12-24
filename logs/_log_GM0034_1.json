@@ -1,0 +1,37 @@
+{
+ "ok": [
+  "BU00340102",
+  "BU00340303",
+  "BU00340702",
+  "BU00341001",
+  "BU00341602",
+  "BU00341803",
+  "BU00341903",
+  "BU00342102",
+  "BU00342301",
+  "BU00342405",
+  "BU00342602",
+  "BU00342701",
+  "BU00342801",
+  "BU00342809",
+  "BU00343003",
+  "BU00343104",
+  "BU00343601",
+  "BU00344501",
+  "BU00344701",
+  "BU00344901",
+  "BU00345103",
+  "BU00345206",
+  "BU00345801",
+  "BU00346202",
+  "BU00346602",
+  "BU00347503"
+ ],
+ "leeg": [],
+ "fout": {
+  "BU00340504": "Page.evaluate: Error: geen gebouwen gevonden in deze buurt.\n    at buildFromBag (http://127.0.0.1:8790/app.js:876:26)\n    at importBuurt (http://127.0.0.1:8790/app.js:769:10)\n    at async eval (eval at evaluate (:377:30), <anonymous>:3:10)\n    at async <anonymous>:388:23",
+  "BU00344001": "Page.evaluate: Error: geen gebouwen gevonden in deze buurt.\n    at buildFromBag (http://127.0.0.1:8790/app.js:876:26)\n    at importBuurt (http://127.0.0.1:8790/app.js:769:10)\n    at async eval (eval at evaluate (:377:30), <anonymous>:3:10)\n    at async <anonymous>:388:23",
+  "BU00344204": "Page.evaluate: Error: geen gebouwen gevonden in deze buurt.\n    at buildFromBag (http://127.0.0.1:8790/app.js:876:26)\n    at importBuurt (http://127.0.0.1:8790/app.js:769:10)\n    at async eval (eval at evaluate (:377:30), <anonymous>:3:10)\n    at async <anonymous>:388:23",
+  "BU00347703": "Page.evaluate: Error: geen gebouwen gevonden in deze buurt.\n    at buildFromBag (http://127.0.0.1:8790/app.js:876:26)\n    at importBuurt (http://127.0.0.1:8790/app.js:769:10)\n    at async eval (eval at evaluate (:377:30), <anonymous>:3:10)\n    at async <anonymous>:388:23"
+ }
+}
