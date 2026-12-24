@@ -10,6 +10,16 @@ Buurtlab kijkt bij een import eerst of er een pakket is (`pakketten/<buurtcode>.
 
 Gemeten bij Lastage (Amsterdam): 1,1 MB pakket (gecomprimeerd verzonden kleiner) en 3 seconden, tegen ongeveer 30 seconden en tientallen MB's live.
 
+## Overige mappen
+
+Gemaakt met de scripts in `buurtlab/tools`; de opbouw staat in de README van `buurtlab`.
+- `koppeling/`: trafo per pand en openbare laadpalen, per buurt
+- `verbruik/`: stroomverbruik per pand, per buurt
+- `msr_gebieden/`: voedingsgebied per MSR, per gemeente
+- `msr/`: MSR's per kaarttegel, alleen voor buurten zonder koppeling
+- `gebieden.json`: gemeenten die in de app te kiezen zijn
+- `zon/`: kansrijke daken (RVO), per buurt
+
 ## Bouwen
 
 Actions → *Buurtpakketten bouwen* → *Run workflow*, met een CBS-gemeentecode (Amsterdam: `GM0363`). De workflow draait de echte import van Buurtlab in headless Chrome, verdeeld over 8 parallelle taken, en legt de pakketten plus `pakketten/index.json` vast. Al gebouwde buurten worden overgeslagen; opnieuw draaien vult dus aan wat nog ontbrak. Verwijder een pakket om het opnieuw te laten bouwen.
