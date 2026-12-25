@@ -33,15 +33,19 @@ RUN="""async(code)=>{const $=s=>document.querySelector(s);
 
 async def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--gemeente',required=True);ap.add_argument('--app',required=True);ap.add_argument('--uit',required=True)
+    ap.add_argument('--gemeente',default='');ap.add_argument('--lijst',default='',help='json {gemeentecode:[buurtcodes]}; met --gemeente alleen die gemeente(n), komma\'s ertussen');ap.add_argument('--app',required=True);ap.add_argument('--uit',required=True)
     ap.add_argument('--shard',type=int,default=0);ap.add_argument('--shards',type=int,default=1)
     ap.add_argument('--max-minuten',type=float,default=330);ap.add_argument('--alleen',default='')
     ap.add_argument('--chrome',default=None);ap.add_argument('--three',default=None,help='lokale three@0.128.0 (alleen voor testen zonder CDN)')
     ap.add_argument('--poort',type=int,default=8790);ap.add_argument('--bestaand',default='',help='map met al gebouwde pakketten (die worden overgeslagen)')
     a=ap.parse_args();os.makedirs(a.uit,exist_ok=True);t0=time.time()
-    lijst=[b for b in buurten(a.gemeente) if not a.alleen or b[0] in a.alleen.split(',')]
+    if a.lijst:
+        L=json.load(open(a.lijst));lijst=[(c,g) for g in (a.gemeente.split(',') if a.gemeente else sorted(L)) for c in L[g]]
+    else: lijst=buurten(a.gemeente)
+    lijst=[b for b in lijst if not a.alleen or b[0] in a.alleen.split(',')]
+    if a.bestaand: lijst=[b for b in lijst if not os.path.exists(os.path.join(a.bestaand,b[0]+'.json.gz'))] # dan is het werk gelijk verdeeld
     mijn=[b for k,b in enumerate(lijst) if k%a.shards==a.shard]
-    print(f'{len(lijst)} buurten in {a.gemeente}; shard {a.shard}/{a.shards}: {len(mijn)}',flush=True)
+    print(f'{len(lijst)} buurten in {a.gemeente or a.lijst}; shard {a.shard}/{a.shards}: {len(mijn)}',flush=True)
     serve(os.path.abspath(a.app),a.poort)
     from playwright.async_api import async_playwright
     log={'ok':[],'leeg':[],'fout':{}}
@@ -61,7 +65,7 @@ async def main():
             t1=time.time()
             try:
                 await pg.goto(f'http://127.0.0.1:{a.poort}/index.html');await pg.wait_for_function("!document.getElementById('loading')",timeout=120000)
-                txt=await asyncio.wait_for(pg.evaluate(RUN,code),timeout=900)
+                txt=await asyncio.wait_for(pg.evaluate(RUN,code),timeout=3600)
                 d=json.loads(txt)
                 if d.get('leeg'): log['leeg'].append(code);print(f'{code} {naam}: geen gebouwen',flush=True)
                 else:
@@ -72,7 +76,7 @@ async def main():
                 log['fout'][code]=str(e)[:300];print(f'{code} {naam}: FOUT {str(e)[:200]}',flush=True)
             await ctx.close()
         await b.close()
-    json.dump(log,open(os.path.join(a.uit,f'_log_{a.gemeente}_{a.shard}.json'),'w'),indent=1)
+    json.dump(log,open(os.path.join(a.uit,f'_log_{(a.gemeente or "lijst")[:40]}_{a.shard}.json'),'w'),indent=1)
     print('klaar:',len(log['ok']),'ok,',len(log['leeg']),'leeg,',len(log['fout']),'fout',flush=True)
 
 asyncio.run(main())
