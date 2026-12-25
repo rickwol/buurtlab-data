@@ -23,9 +23,11 @@ Gemaakt met de scripts in `buurtlab/tools`; de opbouw staat in de README van `bu
 
 ## Bouwen
 
-Actions → *Buurtpakketten bouwen* → *Run workflow*, met een CBS-gemeentecode (Amsterdam: `GM0363`). De workflow draait de echte import van Buurtlab in headless Chrome, verdeeld over 8 parallelle taken, en legt de pakketten plus `pakketten/index.json` vast. Al gebouwde buurten worden overgeslagen; opnieuw draaien vult dus aan wat nog ontbrak. Verwijder een pakket om het opnieuw te laten bouwen.
+Actions → *Buurtpakketten bouwen* → *Run workflow*. De workflow draait de echte import van Buurtlab in headless Chrome, verdeeld over 20 taken waarvan er 5 tegelijk lopen, en legt de pakketten plus `pakketten/index.json` vast. `buurten.json` bepaalt welke gemeenten en buurten gebouwd worden. Al gebouwde buurten worden overgeslagen; opnieuw draaien vult dus aan wat nog ontbrak. Verwijder een pakket om het opnieuw te laten bouwen.
 
-Lokaal: `python3 tools/bouw_pakketten.py --gemeente GM0363 --app ../buurtlab --uit pakketten`.
+Amsterdam, Almere, Nijmegen en Opsterland staan niet in `buurten.json`. Bouw die lokaal: `python3 tools/bouw_pakketten.py --gemeente GM0363 --app ../buurtlab --uit pakketten`.
+
+De andere gemeenten van het Liander-gebied staan in `buurtlab-data-2`, `-3` en `-4`, omdat GitHub Pages ongeveer 1 GB per site toelaat.
 
 ## Bronnen en licenties
 
