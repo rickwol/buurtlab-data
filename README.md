@@ -15,6 +15,7 @@ Gemeten bij Lastage (Amsterdam): 1,1 MB pakket (gecomprimeerd verzonden kleiner)
 Gemaakt met de scripts in `buurtlab/tools`; de opbouw staat in de README van `buurtlab`.
 - `koppeling/`: trafo per pand en openbare laadpalen, per buurt
 - `verbruik/`: stroomverbruik per pand, per buurt
+- `kabels/`: kabelroutes per station, per buurt, voor de stroom in het 3D-beeld
 - `msr_gebieden/`: voedingsgebied per MSR, per gemeente
 - `msr/`: MSR's per kaarttegel, alleen voor buurten zonder koppeling
 - `gebieden.json`: gemeenten die in de app te kiezen zijn
@@ -31,6 +32,6 @@ De andere gemeenten van het Liander-gebied staan in `buurtlab-data-2`, `-3` en `
 
 ## Bronnen en licenties
 
-BAG, BGT, CBS-wijken en -buurten en bestemmingsplannen: Kadaster/CBS via PDOK. 3DBAG: TU Delft 3D geoinformation (CC BY 4.0). Energielabels: EP-Online (RVO) via RIVM. Pakketten zijn een bewerking; vermeld de bronnen bij hergebruik.
+BAG, BGT, CBS-wijken en -buurten en bestemmingsplannen: Kadaster/CBS via PDOK. 3DBAG: TU Delft 3D geoinformation (CC BY 4.0). Energielabels: EP-Online (RVO) via RIVM. Kabelroutes: Liander, liggingsgegevens elektriciteitsnetten (CC BY 4.0), vereenvoudigd en alleen de route naar gebouwen. Pakketten zijn een bewerking; vermeld de bronnen bij hergebruik.
 
 Hogeschool van Amsterdam, Centre of Expertise City Net Zero.
